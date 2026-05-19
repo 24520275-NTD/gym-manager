@@ -15,10 +15,10 @@ return new class extends Migration
         $table->id();
         
         // Khách hàng đặt lịch (liên kết tới ID trong bảng users)
-        $table->foreignId('customer_id')->constrained('user')->onDelete('cascade');
+        $table->foreignId('customer_id')->constrained('users')->onDelete('cascade');
         
         // PT được chọn (liên kết tới ID trong bảng users)
-        $table->foreignId('pt_id')->constrained('user')->onDelete('cascade');
+        $table->foreignId('pt_id')->constrained('users')->onDelete('cascade');
         
         $table->date('booking_date'); // Ngày khách muốn đặt
         $table->time('start_time');   // Giờ bắt đầu ca tập (Ví dụ: 09:00:00)

@@ -18,7 +18,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $table='user';
+    protected $table='users';
     protected $fillable = [
         'google_id',// id đăng nhập của google dành cho người đăng nhập bằng google
         'full_name',
@@ -63,4 +63,16 @@ public function enrolledClasses()
     return $this->belongsToMany(GymClass::class, 'bookings', 'user_id', 'class_id')
                 ->withPivot('status', 'booking_date');
 }
+
+public function customerBookings()
+    {
+        return $this->hasMany(PtBooking::class, 'customer_id');
+    }
+public function ptBookings()
+    {
+        return $this->hasMany(PtBooking::class, 'pt_id');
+    }
 }
+
+
+

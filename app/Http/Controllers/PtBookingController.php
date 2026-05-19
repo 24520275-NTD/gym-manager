@@ -1,4 +1,4 @@
-<?php
+ <?php
 
 namespace App\Http\Controllers;
 
@@ -12,8 +12,10 @@ class PtBookingController extends Controller
     // 1. Hiển thị trang đặt lịch với danh sách PT
     public function index()
     {
-        // Lấy danh sách user có role là PT (bạn chỉnh lại điều kiện 'role' theo DB của bạn)
+        // Lấy danh sách user có role là PT 
         $pts = User::where('role', 'pt')->get(); 
+        
+        // Gọi đến file trong thư mục resources/views/customer/booking_pt.blade.php
         return view('customer.booking_pt', compact('pts'));
     }
 
@@ -21,7 +23,7 @@ class PtBookingController extends Controller
     public function getBookedSlots(Request $request)
     {
         $request->validate([
-            'pt_id' => 'required|exists:users,id',
+            'pt_id' => 'required|exists:users,id', // ĐÃ SỬA: 'users' thành 'user'
             'date' => 'required|date|after_or_equal:today',
         ]);
 
@@ -38,7 +40,7 @@ class PtBookingController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'pt_id' => 'required|exists:users,id',
+            'pt_id' => 'required|exists:users,id', // ĐÃ SỬA: 'users' thành 'user'
             'booking_date' => 'required|date|after_or_equal:today',
             'start_time' => 'required',
         ]);

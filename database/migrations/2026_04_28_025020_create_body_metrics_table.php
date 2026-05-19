@@ -13,7 +13,7 @@ return new class extends Migration
     {
        Schema::create('body_metrics', function (Blueprint $table) {
         $table->id();
-        $table->foreignId('user_id')->constrained('user');
+        $table->foreignId('user_id')->constrained('users');
         $table->decimal('weight', 5, 2);
         $table->decimal('height', 5, 2);
         $table->decimal('bmi', 5, 2);

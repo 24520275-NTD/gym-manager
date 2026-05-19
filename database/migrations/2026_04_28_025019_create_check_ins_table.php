@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('check_ins', function (Blueprint $table) {
         $table->id();
-        $table->foreignId('user_id')->constrained('user')->onDelete('cascade');
+        $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
         $table->timestamp('check_in_time');
         $table->string('method'); // QR, Fingerprint, RFID
         $table->timestamps();
